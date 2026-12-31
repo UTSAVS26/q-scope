@@ -281,3 +281,129 @@ table.data th {
     padding: 20px 16px;
   }
 }
+
+/* Graph screens */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.tab {
+  padding: 8px 14px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+}
+.tab[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.window {
+  margin-bottom: 16px;
+}
+.window summary {
+  cursor: pointer;
+}
+.window-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-top: 12px;
+}
+.toolbar,
+.explorer-form {
+  align-items: end;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .explorer {
+    grid-template-columns: 1fr;
+  }
+}
+.canvas {
+  height: 540px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+.inspector h3 {
+  word-break: break-all;
+}
+.inspector h4 {
+  margin: 16px 0 4px;
+}
+.histogram {
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  cursor: crosshair;
+  background: var(--surface2);
+  border-radius: var(--r-btn);
+}
+.histogram .bar {
+  fill: var(--accent);
+}
+.histogram .bar-cursor {
+  fill: var(--ink);
+}
+.histogram-selection {
+  fill: var(--accent-soft);
+}
+.computed {
+  margin-top: 12px;
+  color: var(--muted);
+}
+.computed summary {
+  cursor: pointer;
+}
+.choice {
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  margin: 12px 0;
+  padding: 8px 12px;
+}
+.choice label {
+  display: block;
+  padding: 2px 0;
+}
+.path {
+  margin-top: 12px;
+}
+.btn.link,
+button.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  font: inherit;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.inspector {
+  overflow-x: auto;
+}
+.histogram .axis {
+  stroke: var(--line);
+}
+.histogram .axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.card [aria-live="polite"] {
+  margin-top: 20px;
+}

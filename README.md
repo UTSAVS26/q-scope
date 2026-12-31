@@ -32,6 +32,7 @@ make open     # print the local URLs
 make create-admin EMAIL=you@example.com   # create your first admin (asks for a password)
 make check    # lint + tests + frontend build
 make smoke    # end-to-end check of the running stack (set SMOKE_EMAIL and SMOKE_PASSWORD first)
+make e2e      # browser test of the running stack: sign in, import, explore, find a path
 make help     # all commands
 ```
 
