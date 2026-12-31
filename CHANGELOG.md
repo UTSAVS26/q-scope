@@ -14,6 +14,18 @@ is `0`, the API and data model may still change between minor versions.
   tagged with the version tag and the commit.
 - Update this file in the release branch before the release pull request.
 
+## [0.5.0] — v0.5.0-self-hosting — 2026-12-31
+### Added
+- Self-hosting: a production frontend image (Caddy serving the built app, proxying `/api`, security headers, automatic HTTPS) and `infrastructure/compose.production.yaml` where only the web service is reachable.
+- `scripts/backup.sh` and `scripts/restore.sh` (database and uploaded files; a restore refuses to overwrite data without `--force`), and `make backup`, `make restore`, `make selfhost-smoke`.
+- `docs/self_hosting.md`, `SPONSORS.md`, and a CI job that builds the production stack, imports a file, backs up, wipes and restores, then compares counts.
+- The release workflow publishes `q-scope-frontend` as well as `q-scope-backend` (linux/amd64 and linux/arm64) and attaches a self-hosting bundle to a draft GitHub Release.
+### Changed
+- The API trusts `X-Forwarded-For` in the production stack only, so throttling and the audit log record the real client address.
+- Architecture decision records 0001 to 0007 are marked Accepted.
+### Removed
+- The contributor licence agreement (the developer certificate of origin sign-off stays) and all mentions of a separate commercial edition. Q-Scope is one open-source project.
+
 ## [0.4.0] — v0.4.0-frontend-explorer — 2026-12-31
 ### Added
 - Web interface: sign in (with clear messages for a wrong password, throttling and an ended session), a datasets list, creating a dataset, and uploading a CSV file with a column-mapping step that suggests the mapping.

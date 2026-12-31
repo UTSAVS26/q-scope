@@ -1,6 +1,6 @@
 # ADR-0003: Event-based directed temporal multigraph
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 Topics 1–2 define G_T = (V, E) with events e_i = (u_i, v_i, a_i, t_i, c_i). Repeated transfers between the same accounts are meaningful.

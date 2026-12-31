@@ -60,7 +60,10 @@ services:
         condition: service_healthy
 
   frontend:
-    build: ../frontend
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+      target: dev
     environment:
       QSCOPE_BACKEND_PROXY_TARGET: http://backend:8000
     depends_on:

@@ -1,0 +1,4 @@
+# Shell scripts and the Caddy config run on Linux, so they must keep LF line endings.
+*.sh text eol=lf
+Caddyfile text eol=lf
+Dockerfile text eol=lf

@@ -1,12 +1,12 @@
 name: Release images
 
-# Builds the backend container image for linux/amd64 and linux/arm64 and publishes it to GitHub
-# Container Registry (ghcr.io) when a version tag such as v0.3.1-foundations is pushed.
+# Builds the backend and frontend container images for linux/amd64 and linux/arm64 and publishes
+# them to GitHub Container Registry (ghcr.io) when a version tag such as v0.5.0-self-hosting is
+# pushed. A draft GitHub Release is then created with the self-hosting bundle attached.
 # Tags are only created on `main`, after a release branch has been merged (docs/git_workflow.md).
 #
 # To test the build without publishing anything, run this workflow by hand (Actions tab, "Run
-# workflow") from a release branch and leave "Push the images" off. The frontend image is added
-# once the frontend has a production build (M4).
+# workflow") from a release branch and leave "Push the images" off.
 on:
   push:
     tags: ["v*"]
@@ -25,12 +25,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  backend-image:
+  images:
+    name: ${{ matrix.image }} image
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: read
       packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: backend
+            context: backend
+            dockerfile: backend/Dockerfile
+          # The frontend image builds the API types from docs/api, so its context is the repository root.
+          - image: frontend
+            context: .
+            dockerfile: frontend/Dockerfile
     env:
       WILL_PUSH: ${{ github.event_name == 'push' || inputs.push == true }}
     steps:
@@ -51,7 +63,7 @@ jobs:
 
       - name: Work out the image name (GHCR needs lower case)
         id: image
-        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/q-scope-backend" >> "$GITHUB_OUTPUT"
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/q-scope-${{ matrix.image }}" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -74,20 +86,21 @@ jobs:
             type=ref,event=branch,enable=${{ github.event_name == 'workflow_dispatch' }}
             type=sha,format=long
           labels: |
-            org.opencontainers.image.title=q-scope-backend
+            org.opencontainers.image.title=q-scope-${{ matrix.image }}
             org.opencontainers.image.licenses=Apache-2.0
 
       - name: Build (and push on a release tag)
         id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          context: backend
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
           platforms: linux/amd64,linux/arm64
           push: ${{ env.WILL_PUSH == 'true' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
 
       - name: Check that both platforms were published
         if: env.WILL_PUSH == 'true'
@@ -103,3 +116,24 @@ jobs:
             echo "### Published"
             echo "\`$IMAGE_NAME@$DIGEST\` (linux/amd64 and linux/arm64)"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  release-assets:
+    name: GitHub Release with the self-hosting bundle
+    needs: images
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the self-hosting bundle
+        run: bash scripts/build_self_hosting_bundle.sh "$GITHUB_REF_NAME" dist
+      - name: Create a draft release (review the notes, then publish it by hand)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/q-scope-self-hosting-$GITHUB_REF_NAME.tar.gz" \
+            --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --draft --verify-tag
