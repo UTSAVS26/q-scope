@@ -1,6 +1,6 @@
 # Git workflow: release branches, exact commands
 
-Repo: https://github.com/KERYNTH/q-scope (the local `origin` should point at it; check with `git remote -v`).
+Repo: https://github.com/UTSAVS26/q-scope (the local `origin` should point at it; check with `git remote -v`).
 Never commit `.env`, uploaded datasets, or secrets (`.gitignore` covers these; check `git status` before every commit).
 Every commit is signed off (`git commit -s`), see [CONTRIBUTING.md](../CONTRIBUTING.md).
 

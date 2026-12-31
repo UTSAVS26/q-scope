@@ -4,7 +4,7 @@ about: Something does not work as documented
 labels: bug
 ---
 
-**Do not report security problems here.** Follow the [security policy](https://github.com/KERYNTH/q-scope/security/policy) instead.
+**Do not report security problems here.** Follow the [security policy](https://github.com/UTSAVS26/q-scope/security/policy) instead.
 
 ## What happened
 <!-- What you did and what you saw. -->
