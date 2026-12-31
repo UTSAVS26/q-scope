@@ -14,6 +14,10 @@ flowchart LR
     worker --> file_storage
 ```
 
+## 1a. Production deployment
+
+The self-hosted stack (`infrastructure/compose.production.yaml`) puts a Caddy `web` service in front: it serves the built frontend, proxies `/api` to the backend, terminates HTTPS and sets the security headers. The database, backend and worker publish no ports. See [self_hosting.md](self_hosting.md).
+
 ## 2. Containers (Docker Compose)
 
 | Container | Responsibility |

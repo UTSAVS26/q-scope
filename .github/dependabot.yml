@@ -1,79 +1,54 @@
 version: 2
 
-# Dependency update pull requests target the default branch (main). Before a release pull request,
-# merge main into the release branch so the release contains them (see docs/git_workflow.md).
-updates:
-  - package-ecosystem: "uv"
-    directory: "/backend"
+# One pull request per week, covering every ecosystem below, and none in a week with nothing to
+# update. Pull requests target the default branch (main). Before a release pull request, merge
+# main into the release branch so the release contains them (see docs/git_workflow.md).
+#
+# Security updates are separate: GitHub raises those on its own, when an advisory appears.
+multi-ecosystem-groups:
+  weekly:
     schedule:
       interval: "weekly"
       day: "monday"
-    open-pull-requests-limit: 5
     labels: ["dependencies"]
     commit-message:
       prefix: "chore(deps)"
-    groups:
-      python-minor-and-patch:
-        update-types: ["minor", "patch"]
+
+updates:
+  - package-ecosystem: "uv"
+    directory: "/backend"
+    patterns: ["*"]
+    multi-ecosystem-group: "weekly"
 
   - package-ecosystem: "npm"
     directory: "/frontend"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 5
+    patterns: ["*"]
+    multi-ecosystem-group: "weekly"
     ignore:
       # openapi-typescript and typescript-eslint do not support TypeScript 6 or 7 yet.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-    labels: ["dependencies"]
-    commit-message:
-      prefix: "chore(deps)"
-    groups:
-      frontend-minor-and-patch:
-        update-types: ["minor", "patch"]
 
   - package-ecosystem: "npm"
     directory: "/docs/api"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 3
-    labels: ["dependencies"]
-    commit-message:
-      prefix: "chore(deps)"
-    groups:
-      api-contract-minor-and-patch:
-        update-types: ["minor", "patch"]
+    patterns: ["*"]
+    multi-ecosystem-group: "weekly"
 
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 5
-    labels: ["dependencies"]
-    commit-message:
-      prefix: "chore(ci)"
+    patterns: ["*"]
+    multi-ecosystem-group: "weekly"
 
   - package-ecosystem: "docker"
     directory: "/backend"
-    schedule:
-      interval: "weekly"
-      day: "monday"
+    patterns: ["*"]
+    multi-ecosystem-group: "weekly"
     ignore:
       # The project pins Python 3.13 (pyproject.toml). Changing it is a deliberate upgrade.
       - dependency-name: "python"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
-    labels: ["dependencies"]
-    commit-message:
-      prefix: "chore(deps)"
 
   - package-ecosystem: "docker"
     directory: "/frontend"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    labels: ["dependencies"]
-    commit-message:
-      prefix: "chore(deps)"
+    patterns: ["*"]
+    multi-ecosystem-group: "weekly"

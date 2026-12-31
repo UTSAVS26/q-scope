@@ -5,7 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 compose=(docker compose -f infrastructure/compose.yaml --env-file .env)
-export E2E_EMAIL="e2e-$(date +%s)@example.test"
+E2E_EMAIL="e2e-$(date +%s)@example.test"
+export E2E_EMAIL
 E2E_PASSWORD="$(head -c 24 /dev/urandom | base64 | tr -d '=+/')A1!"
 export E2E_PASSWORD
 

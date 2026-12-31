@@ -1,6 +1,6 @@
 # ADR-0007: Contract-first, versioned REST API
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 Frontend and backend evolve separately; research reproducibility benefits from a stable, documented contract.

@@ -11,16 +11,14 @@ Thank you for helping. This page explains how changes get in. Please read it bef
 ## Licence and your rights
 Q-Scope is released under the [Apache License 2.0](LICENSE). By contributing you agree that your contribution is licensed under it.
 
-Two things are required before a pull request can be merged:
+One thing is required before a pull request can be merged:
 
-1. **DCO sign-off on every commit.** Add `-s` when you commit:
+**DCO sign-off on every commit.** Add `-s` when you commit:
    ```bash
    git commit -s -m "feat: describe the change"
    ```
    This adds a `Signed-off-by: Your Name <you@example.com>` line and certifies the [Developer Certificate of Origin](https://developercertificate.org/): you wrote the change or have the right to submit it. A check on the pull request fails if any commit is missing the line. To fix a branch: `git rebase --signoff origin/<target-branch>` then `git push --force-with-lease`.
-2. **A one-time Contributor License Agreement (CLA).** It lets the maintainers include your contribution in other editions of Q-Scope (for example a paid Pro edition) as well as the open-source project. A bot comments on your first pull request with a link to sign. You only sign once.
-
-> The CLA text and the signing bot are still being set up. Until they are in place, outside pull requests will wait for them before merging.
+There is no contributor licence agreement. Under the Apache License 2.0 (section 5) your contribution is licensed under the same terms as the project.
 
 ## How the repository is organised
 - `backend/` FastAPI service and worker. `frontend/` the web app. `docs/` design documents, decisions and the API contract. `research/` mathematical models. `infrastructure/` local Docker setup.

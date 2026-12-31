@@ -1,6 +1,6 @@
 # ADR-0004: Postgres-backed job queue
 
-**Status:** Proposed (deviation from the original Redis + Celery draft)
+**Status:** Accepted (deviation from the original Redis + Celery draft)
 
 ## Context
 v0.1 needs asynchronous import/graph construction with status polling, at low volume.

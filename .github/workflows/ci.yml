@@ -116,3 +116,13 @@ jobs:
       - name: Show the service logs when the test fails
         if: failure()
         run: docker compose -f infrastructure/compose.yaml --env-file .env logs --tail 100
+
+  self-hosting-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the shell scripts
+        run: shellcheck scripts/*.sh
+      - name: Production stack, import, backup, wipe and restore
+        run: bash scripts/self_hosting_smoke.sh

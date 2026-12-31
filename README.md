@@ -2,7 +2,7 @@
 
 Temporal financial network analysis and evidence-exploration platform. Research objective: investigate whether quantum optimization can improve budget-constrained, diversity-aware evidence-subgraph selection in temporal transaction networks.
 
-**Status:** the backend (authentication, import, temporal multigraph engine and graph APIs) and the web interface (sign in, import, graph explorer, timeline and path search) are built. Production packaging for self-hosting is next. No quantum or optimization code exists yet; the classical foundation is built first. Licensed under the [Apache License 2.0](LICENSE).
+**Status:** the backend (authentication, import, temporal multigraph engine and graph APIs) and the web interface (sign in, import, graph explorer, timeline and path search) are built. Production packaging for self-hosting (images, a production compose file, backups) is included; see [docs/self_hosting.md](docs/self_hosting.md). No quantum or optimization code exists yet; the classical foundation is built first. Licensed under the [Apache License 2.0](LICENSE).
 
 | Document | Purpose |
 |---|---|
@@ -10,18 +10,14 @@ Temporal financial network analysis and evidence-exploration platform. Research 
 | [docs/adr/](docs/adr/) | Architecture decision records |
 | [docs/api/](docs/api/README.md) | API contract: edit `docs/api/src/` (the only committed copy) |
 | [docs/data_model.md](docs/data_model.md) | Database schema and invariants |
+| [docs/self_hosting.md](docs/self_hosting.md) | Run it on your own machine: install, upgrade, back up, restore |
 | [docs/security.md](docs/security.md) | Threat model, roles, upload rules |
 | [docs/conventions.md](docs/conventions.md) | Naming, style, testing, definition of done |
 | [docs/git_workflow.md](docs/git_workflow.md) | Exact git commands for each phase |
 | [research/](research/) | Mathematical models tied to code identifiers |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute: sign-off, CLA, branches, checks |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute: sign-off, branches, checks |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability privately |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Community standards |
-
-## Editions
-This repository is the **open core**. It is complete on its own: import and validation, the temporal graph engine and API, the exploration UI, exact per-currency arithmetic, the audit log, self-hosting, and the basic research tooling (including basic quantum work, once validated).
-
-A **Pro edition** is planned for people who need more scale and teamwork (teams and oversight, admin controls, larger hosted limits, billing). It is **not available yet**, lives in a separate private repository, and builds on this one. The open core never depends on it. Correctness, security fixes, and your ability to export or delete your own data will never be Pro-only. Running costs of any hosted version are covered by supporters and Pro customers.
 
 ## Quick start with make
 
@@ -56,6 +52,9 @@ Backend integration tests need PostgreSQL (the compose `database` service on `lo
 After editing `docs/api/src/`, run `make types` (frontend API types are generated, not committed).
 
 Data policy: synthetic or explicitly authorised data only.
+
+## Support the project
+Q-Scope is free software and stays free. If it helps your work you can sponsor its development; see [SPONSORS.md](SPONSORS.md). Sponsorship buys maintainer time, not features or support commitments.
 
 ## Licence
 Copyright 2026 Utsav Singhal. Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

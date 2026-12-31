@@ -1,6 +1,6 @@
 # ADR-0006: NetworkX as the initial graph engine
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 Need correct, readable graph algorithms for research; scale is small (synthetic, bounded subsets).
