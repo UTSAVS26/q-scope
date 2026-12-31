@@ -42,7 +42,8 @@ jobs:
       - name: A release tag must point at a commit that is on main
         if: github.ref_type == 'tag'
         run: |
-          git fetch --no-tags origin main
+          # The checkout above fetched every branch (fetch-depth 0), so origin/main is already here.
+          # A fresh fetch would fail on a private repository: the checkout keeps no credentials.
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
             echo "::error::Tag $GITHUB_REF_NAME is not on main. Merge the release branch into main first, then tag main."
             exit 1
