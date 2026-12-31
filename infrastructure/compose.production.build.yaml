@@ -1,0 +1,15 @@
+# Adds local builds to the production stack, for testing it without published images:
+#   docker compose -f infrastructure/compose.production.yaml -f infrastructure/compose.production.build.yaml \
+#     --env-file .env.production up -d --build
+services:
+  backend:
+    build:
+      context: ../backend
+  worker:
+    build:
+      context: ../backend
+  web:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+      target: runtime

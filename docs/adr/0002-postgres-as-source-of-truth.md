@@ -1,6 +1,6 @@
 # ADR-0002: PostgreSQL as source of truth
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 Financial amounts require exactness, transactions require integrity, provenance and reproducibility are research requirements.

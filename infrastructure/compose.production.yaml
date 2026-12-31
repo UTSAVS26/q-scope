@@ -1,0 +1,106 @@
+# Production stack for self-hosting: pre-built images, nothing published except the web port(s).
+#
+#   cp .env.production.example .env.production      # then fill in the secrets (see docs/self_hosting.md)
+#   docker compose -f compose.production.yaml --env-file .env.production up -d
+#
+# Only the "web" service is reachable from outside. The database, API and worker live on the
+# internal network and publish no ports.
+name: q-scope
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-backend-environment: &backend_environment
+  QSCOPE_ENVIRONMENT: production
+  QSCOPE_DATABASE_HOST: database
+  QSCOPE_DATABASE_PORT: "5432"
+  QSCOPE_DATABASE_NAME: ${QSCOPE_DATABASE_NAME:-qscope}
+  QSCOPE_DATABASE_USER: ${QSCOPE_DATABASE_USER:-qscope}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required, see docs/self_hosting.md}
+  QSCOPE_JWT_SIGNING_KEY: ${QSCOPE_JWT_SIGNING_KEY:?required, see docs/self_hosting.md}
+  QSCOPE_ALLOWED_FRONTEND_ORIGIN: ${QSCOPE_PUBLIC_URL:?Set QSCOPE_PUBLIC_URL in .env.production}
+  QSCOPE_LOG_LEVEL: ${QSCOPE_LOG_LEVEL:-INFO}
+  QSCOPE_STORAGE_ROOT: /srv/storage
+
+services:
+  database:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${QSCOPE_DATABASE_USER:-qscope}
+      POSTGRES_DB: ${QSCOPE_DATABASE_NAME:-qscope}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required, see docs/self_hosting.md}
+    volumes:
+      - database_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${QSCOPE_DATABASE_USER:-qscope} -d ${QSCOPE_DATABASE_NAME:-qscope}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 1g
+    logging: *logging
+
+  backend:
+    image: ${QSCOPE_IMAGE_REGISTRY:-ghcr.io/utsavs26}/q-scope-backend:${QSCOPE_VERSION:?Set QSCOPE_VERSION in .env.production}
+    restart: unless-stopped
+    environment: *backend_environment
+    # Behind the web service every request comes from one address on the private network, so the
+    # real client address is read from the header Caddy sets. The API is not published, so only
+    # the web service and the worker can reach it.
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips='*'"
+    volumes:
+      - upload_storage:/srv/storage
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    mem_limit: 2g
+    logging: *logging
+
+  worker:
+    image: ${QSCOPE_IMAGE_REGISTRY:-ghcr.io/utsavs26}/q-scope-backend:${QSCOPE_VERSION:?Set QSCOPE_VERSION in .env.production}
+    restart: unless-stopped
+    environment: *backend_environment
+    command: python -m app.workers.main
+    volumes:
+      - upload_storage:/srv/storage
+    depends_on:
+      database:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    mem_limit: 2g
+    logging: *logging
+
+  web:
+    image: ${QSCOPE_IMAGE_REGISTRY:-ghcr.io/utsavs26}/q-scope-frontend:${QSCOPE_VERSION:?Set QSCOPE_VERSION in .env.production}
+    restart: unless-stopped
+    environment:
+      # ":80" serves plain HTTP; a domain name makes Caddy get and renew a TLS certificate.
+      QSCOPE_SITE_ADDRESS: ${QSCOPE_DOMAIN:-:80}
+    ports:
+      - "${QSCOPE_HTTP_PORT:-80}:80"
+      - "${QSCOPE_HTTPS_PORT:-443}:443"
+      - "${QSCOPE_HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 256m
+    logging: *logging
+
+volumes:
+  database_data:
+  upload_storage:
+  caddy_data:
+  caddy_config:

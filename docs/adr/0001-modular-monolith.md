@@ -1,6 +1,6 @@
 # ADR-0001: Modular monolith
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 Small team, research prototype, unknown final query patterns. Need independently testable modules without distributed-system overhead.

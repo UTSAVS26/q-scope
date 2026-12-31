@@ -1,6 +1,6 @@
 # ADR-0005: First-party JWT authentication with RBAC
 
-**Status:** Proposed (deviation from "identity provider from day one")
+**Status:** Accepted (deviation from "identity provider from day one")
 
 ## Context
 Need authentication and role-based access for a prototype with synthetic data; an external IdP adds setup without benefit yet.
