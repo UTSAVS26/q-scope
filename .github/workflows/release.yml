@@ -37,8 +37,7 @@ jobs:
       matrix:
         include:
           - image: backend
-            context: ${{ matrix.context }}
-          file: ${{ matrix.dockerfile }}
+            context: backend
             dockerfile: backend/Dockerfile
           # The frontend image builds the API types from docs/api, so its context is the repository root.
           - image: frontend
@@ -94,7 +93,8 @@ jobs:
         id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          context: backend
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
           platforms: linux/amd64,linux/arm64
           push: ${{ env.WILL_PUSH == 'true' }}
           tags: ${{ steps.meta.outputs.tags }}
