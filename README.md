@@ -57,4 +57,4 @@ After editing `docs/api/src/`, run `make types` (frontend API types are generate
 Data policy: synthetic or explicitly authorised data only.
 
 ## Licence
-Copyright 2026 KERYNTH. Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Copyright 2026 Utsav Singhal. Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
