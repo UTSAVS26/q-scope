@@ -116,6 +116,16 @@ export function DatasetDetailPage() {
         <section className="card" aria-labelledby="job-heading">
           <h2 id="job-heading">Latest import</h2>
           <JobSummary job={latestJob} />
+          {latestJob.status === "succeeded" && latestJob.resulting_graph_id && (
+            <p>
+              <Link
+                className="btn btn-primary"
+                to={`/graphs/${latestJob.resulting_graph_id}/explore`}
+              >
+                Explore the graph
+              </Link>
+            </p>
+          )}
           {(latestJob.rejected_row_count ?? 0) > 0 &&
             latestJob.status !== "running" && (
               <>

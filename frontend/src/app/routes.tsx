@@ -18,6 +18,38 @@ export const routes = [
           { path: "/datasets", element: <DatasetsPage /> },
           { path: "/datasets/new", element: <NewDatasetPage /> },
           { path: "/datasets/:datasetId", element: <DatasetDetailPage /> },
+          {
+            // Loaded on demand, so the graph library is only downloaded on the graph screens.
+            path: "/graphs/:graphId",
+            lazy: async () => ({
+              Component: (await import("../features/graph/GraphLayout"))
+                .GraphLayout,
+            }),
+            children: [
+              { index: true, element: <Navigate to="explore" replace /> },
+              {
+                path: "explore",
+                lazy: async () => ({
+                  Component: (await import("../features/graph/ExplorePage"))
+                    .ExplorePage,
+                }),
+              },
+              {
+                path: "timeline",
+                lazy: async () => ({
+                  Component: (await import("../features/graph/TimelinePage"))
+                    .TimelinePage,
+                }),
+              },
+              {
+                path: "paths",
+                lazy: async () => ({
+                  Component: (await import("../features/graph/PathsPage"))
+                    .PathsPage,
+                }),
+              },
+            ],
+          },
           { path: "*", element: <Navigate to="/datasets" replace /> },
         ],
       },
