@@ -2,6 +2,7 @@
 
 import uuid
 from collections.abc import Callable
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -321,6 +322,10 @@ def test_dataset_jobs_are_listed_newest_first_with_counts(
     dataset = create_dataset(database_session, user)
     first = create_job(database_session, dataset, user, status="failed")
     second = create_job(database_session, dataset, user, status="succeeded")
+    # Both rows are created in one transaction, so the database would give them the same
+    # created_at. Set distinct times so the order the test expects is well defined.
+    first.created_at = datetime(2026, 1, 1, tzinfo=UTC)
+    second.created_at = datetime(2026, 1, 2, tzinfo=UTC)
     other_dataset = create_dataset(database_session, user)
     create_job(database_session, other_dataset, user)
     database_session.commit()
