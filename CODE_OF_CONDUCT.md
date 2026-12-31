@@ -37,7 +37,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement by sending a private message to an owner of the KERYNTH organization on GitHub (listed on the organization page) or, if that is not possible, a private report through the repository's Security tab. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement by sending a private message to the repository owner on GitHub (@UTSAVS26) or, if that is not possible, a private report through the repository's Security tab. All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
