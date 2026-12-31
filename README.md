@@ -2,7 +2,7 @@
 
 Temporal financial network analysis and evidence-exploration platform. Research objective: investigate whether quantum optimization can improve budget-constrained, diversity-aware evidence-subgraph selection in temporal transaction networks.
 
-**Status:** the backend (authentication, import, temporal multigraph engine and graph APIs) is built and merged; the web frontend is next. No quantum or optimization code exists yet; the classical foundation is built first. Licensed under the [Apache License 2.0](LICENSE).
+**Status:** the backend (authentication, import, temporal multigraph engine and graph APIs) and the web interface (sign in, import, graph explorer, timeline and path search) are built. Production packaging for self-hosting is next. No quantum or optimization code exists yet; the classical foundation is built first. Licensed under the [Apache License 2.0](LICENSE).
 
 | Document | Purpose |
 |---|---|
