@@ -14,6 +14,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    // The browser test in e2e/ is run by Playwright (make e2e), not by Vitest.
+    include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/tests/setupTests.ts'],
   },
 })

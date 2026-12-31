@@ -16,6 +16,8 @@ htmlcov/
 # Node
 node_modules/
 dist/
+frontend/test-results/
+frontend/playwright-report/
 
 # Generated from docs/api/src/ by `make types`; never commit
 frontend/src/types/apiSchema.d.ts

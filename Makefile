@@ -10,7 +10,7 @@ FRONTEND_PORT = $(or $(QSCOPE_FRONTEND_HOST_PORT),5173)
 
 .DEFAULT_GOAL := help
 .PHONY: help setup up dev down reset ps logs logs-worker health open \
-        smoke api-lint api-bundle api-docs require-email create-user create-admin db-summary db-query db-up test test-backend test-frontend lint format check \
+        e2e smoke api-lint api-bundle api-docs require-email create-user create-admin db-summary db-query db-up test test-backend test-frontend lint format check \
         migrate migrate-down db-shell types
 
 help:
@@ -37,6 +37,7 @@ help:
 	@echo "  make create-user EMAIL=... ROLE=researcher|viewer|admin"
 	@echo "  make db-summary     Show every table's contents overview (read-only)"
 	@echo "  make db-query SQL=\"select * from users\"   Run one SQL statement"
+	@echo "  make e2e            Browser test of the running stack (make up first)"
 	@echo "  make smoke          End-to-end check of the running stack (needs SMOKE_EMAIL, SMOKE_PASSWORD)"
 	@echo "  make db-up          Start only the database (tests use it)"
 	@echo "  make migrate        Apply database migrations"
@@ -111,6 +112,9 @@ test-thorough: db-up
 
 test-frontend:
 	cd frontend && npm test
+
+e2e:
+	bash scripts/e2e.sh
 
 lint:
 	cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run lint-imports

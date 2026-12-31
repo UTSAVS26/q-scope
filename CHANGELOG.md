@@ -14,6 +14,26 @@ is `0`, the API and data model may still change between minor versions.
   tagged with the version tag and the commit.
 - Update this file in the release branch before the release pull request.
 
+## [0.4.0] — v0.4.0-frontend-explorer — 2026-12-31
+### Added
+- Web interface: sign in (with clear messages for a wrong password, throttling and an ended session), a datasets list, creating a dataset, and uploading a CSV file with a column-mapping step that suggests the mapping.
+- Import progress: the dataset page follows the import job, then shows the counts and a paged table of rejected rows with the reason for each.
+- Graph explorer: choose an account and see its neighbourhood up to three steps away, centre on another account, inspect sent and received transactions, pin accounts, three layouts (Natural, Ring, Over time) and a table view of the same data.
+- Timeline: activity bars placed by time, a draggable time window shared by all graph screens, a replay with running totals, and totals shown per currency, never added across currencies.
+- Paths and reachability: paths between two accounts and the accounts money could have reached, with the time rules in plain words and a "How was this computed?" note on each answer.
+- API: `GET /datasets/{dataset_id}/jobs` lists a dataset's import jobs, newest first.
+- A browser test of the whole path (sign in, import, explore, find a path), run with `make e2e` and in the `e2e` CI job.
+- ADR-0012: the graph explorer draws with Cytoscape.js behind one wrapper component.
+
+### Changed
+- The backend container image is built on Python 3.13, the version the project requires, and Dependabot no longer proposes other Python versions for it.
+- TypeScript stays on the 5.9 line until the API type generator and the linter support 6 and 7; Dependabot ignores TypeScript major versions.
+- GitHub Actions use `actions/checkout` v7 (Node 24).
+- The repository moved to the `UTSAVS26` account; links, the conduct reporting route and the copyright holder were updated.
+
+### Fixed
+- The test for the job list order no longer depends on database timing.
+
 ## [0.3.1] — v0.3.1-foundations — 2026-12-01
 ### Added
 - Apache-2.0 licence, `NOTICE`, `CONTRIBUTING.md` (DCO sign-off and a one-time CLA), `SECURITY.md` and a code of conduct.
