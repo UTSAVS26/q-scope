@@ -14,7 +14,7 @@ is `0`, the API and data model may still change between minor versions.
   tagged with the version tag and the commit.
 - Update this file in the release branch before the release pull request.
 
-## [0.5.0] — v0.5.0-self-hosting — Unreleased
+## [0.5.0] — v0.5.0-self-hosting — 2026-12-31
 ### Added
 - Self-hosting: a production frontend image (Caddy serving the built app, proxying `/api`, security headers, automatic HTTPS) and `infrastructure/compose.production.yaml` where only the web service is reachable.
 - `scripts/backup.sh` and `scripts/restore.sh` (database and uploaded files; a restore refuses to overwrite data without `--force`), and `make backup`, `make restore`, `make selfhost-smoke`.
